@@ -70,6 +70,15 @@ Users can create accounts, manage cash, trade stocks, and view portfolio/transac
 
 ## 🧱 Screenshots
 
-1.
-2.
-3.
+1. Accounts Opening and Statement
+   
+![accounts_opening_&_statement](https://github.com/satyamnag/engineering_crew/blob/7e4a2d0dc9f579797de13e3d7125495ec281d8ec/assets/Account%20Opening%20and%20Status.png)
+
+
+3. Cash Deposit & Withdrawal
+
+![cash_deposit_&_withdrawal](https://github.com/satyamnag/engineering_crew/blob/7e4a2d0dc9f579797de13e3d7125495ec281d8ec/assets/Deposit%20%26%20Withdraw%20Cash%2C%20Buy%20%26%20Sell%20Shares.png)
+
+4. Account Holdings & Transactions
+
+![account_holdings_&_transactions](https://github.com/satyamnag/engineering_crew/blob/7e4a2d0dc9f579797de13e3d7125495ec281d8ec/assets/Holdings%20%26%20Transactions.png)
