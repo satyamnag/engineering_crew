@@ -1,0 +1,51 @@
+design_task:
+  description: >
+    Analyze the high-level requirements and produce a detailed technical design for a single Python module.
+    Specify the module structure: include the main class {class_name}, all supporting classes/functions/methods with full signatures (parameters, types, returns), detailed behavioral descriptions, data flows, error handling, and any assumptions.
+    Ensure the design supports a self-contained module ready for testing and UI demo.
+    Here are the requirements: {requirements}
+  expected_output: >
+    A single Markdown document with structured sections (e.g., Overview, Module Structure, Class/Method Details, Usage Examples) describing the design in detail.
+    IMPORTANT: Output ONLY the Markdown content (no YAML, JSON, or other wrappers). Use clear headings, bullet points, and code snippets for signatures.
+  agent: lead_engineer
+  output_file: output/{module_name}_design.md
+
+code_task:
+  description: >
+    Implement the design from the design_task as a complete, executable Python module.
+    Adhere exactly to the specified structure, signatures, and logic while ensuring the code meets the original requirements.
+    Here are the requirements: {requirements}
+  expected_output: >
+    Valid, standalone Python code for {module_name}.py.
+    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
+    The output should be valid Python code that can be directly saved to a file and executed.
+  agent: backend_engineer
+  context:
+    - design_task
+  output_file: output/{module_name}.py
+
+frontend_task:
+  description: >
+    Build a simple Gradio UI (app.py) that interacts with and demonstrates the {class_name} from {module_name}.py.
+    Include essential inputs/outputs based on the requirements; launch with `gr.Interface` or `gr.Blocks` for a basic demo interface.
+    Here are the requirements: {requirements}
+  expected_output: >
+    Valid, executable Python code for app.py.
+    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
+    The output should be valid Python code that can be directly saved to a file and executed.
+  agent: frontend_engineer
+  context:
+    - code_task
+  output_file: output/app.py
+
+test_task:
+  description: >
+    Create unit tests (test_{module_name}.py) for the {module_name}.py module, targeting all core functionalities as per the design and requirements.
+  expected_output: >
+    Valid, executable Python code for test_{module_name}.py using unittest.
+    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
+    The output should be valid Python code that can be directly saved to a file and executed.
+  agent: test_engineer
+  context:
+    - code_task
+  output_file: output/test_{module_name}.py
